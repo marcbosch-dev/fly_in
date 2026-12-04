@@ -2,7 +2,7 @@ install:
 	uv sync
 
 run:
-	uv run	python3 main.py
+	uv run python3 main.py $(FILE)
 
 debug:
 	uv run python3 -m pdb main.py

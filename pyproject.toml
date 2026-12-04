@@ -11,4 +11,5 @@ dev = [
     "mypy",
     "pytest",
     "pydantic",
+    "lark",
 ]
