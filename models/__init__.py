@@ -1,4 +1,6 @@
 from .drone import Drone
-from .network import Zone, Connections
+from .connection import Connection
+from .zone import Zone
+from .map import Map
 
 __all__ = ["Drone"]

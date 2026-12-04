@@ -16,11 +16,3 @@ class Zone(BaseModel):
 
     def identify(self):
         return f"hub: {self.name}"
-
-class Connections(BaseModel):
-    name: str = Field(min_length=1)
-    zone_a: Zone
-    zone_b: Zone
-
-    def identify(self):
-        return f"connection: {self.zone_a.name}-{self.zone_b.name}"
