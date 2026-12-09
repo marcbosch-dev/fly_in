@@ -8,8 +8,8 @@ if __name__ == "__main__":
             raise TypeError("Need 1 argument, got 0")
         with open(f"{sys.argv[1]}", "r", encoding="utf-8") as archive:
             content = archive.read()
-        data_models = ps.parse()
-        print(data_models)
+        data_models = ps.parse(content)
+        print("data models: ", data_models)
     except TypeError as ex:
         print(ex)
         sys.exit(1)

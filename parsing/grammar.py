@@ -32,14 +32,19 @@ GRAMMAR = r"""
     %ignore WS
 """
 
-parser = Lark(GRAMMAR, parser="lalr")
-tree = parser.parse(
-    """
-    nb_drones: 4
-    hub: rootAAA_2 10 10 [max_drones=2]
-    # comentario aleatorio
-    start_hub: sotano 10 10 [color=hola zone=manuel]
-    connection: sotano-casa [max_link_capacity=2]
-    """
-)
-print(tree.pretty())
+def build_parser() -> Lark:
+    """Create a parser of Lark to evaluate the text."""
+    return Lark(GRAMMAR)
+
+if __name__ == "__main__":
+    parser = Lark(GRAMMAR, parser="lalr")
+    tree = parser.parse(
+        """
+        nb_drones: 4
+        hub: rootAAA_2 10 10 [max_drones=2]
+        # comentario aleatorio
+        start_hub: sotano 10 10 [color=hola zone=manuel]
+        connection: sotano-casa [max_link_capacity=2]
+        """
+        )
+    print(tree.pretty())
