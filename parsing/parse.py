@@ -1,17 +1,20 @@
 from pydantic import BaseModel, Field # type: ignore
-from .data_models import Data_models
 from .grammar import build_parser
 from .structure_validator import struct_validator
+from .data_compacter import compact_information
+from models.map import Map
 from lark import Lark
 
-class Parsing():
+class Parsing() :
     @classmethod
-    def parse(cls, text: str) -> Data_models:
+    def parse(cls, text: str) -> Map:
+        map: Map
         parser = build_parser()
         try:
             tree = parser.parse(text)
             struct_validator(tree)
-        except ValueError as ex:
+            data = compact_information(tree)
+        except Exception as ex:
             print(ex)
         # print(tree.pretty())
 
