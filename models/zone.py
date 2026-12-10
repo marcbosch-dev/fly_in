@@ -11,7 +11,7 @@ class zone_types(str, Enum):
 
 class Zone(BaseModel):
     name: str = Field(min_length=1)
-    type_zone: zone_types
+    type_zone: zone_types | None
     max_capacity: int = Field(ge=1)
 
     def identify(self):
