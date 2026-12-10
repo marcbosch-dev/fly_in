@@ -1,6 +1,7 @@
 from lark import ParseTree, Tree, Token
 
 def hubs_validator(hubs: list[Tree[Token]]) -> None:
+    """Check if there is no repetead names in hubs and Metadata is correct"""
     visited_hubs: set[str] = set()
 
     for hub in hubs:
@@ -10,6 +11,7 @@ def hubs_validator(hubs: list[Tree[Token]]) -> None:
                 f"Error: Zone <{zone}> already exist"
             )
         visited_hubs.add(zone)
+
 
 def connections_validator(hubs: list[Tree[Token]], connections: list[Tree[Token]]) -> None:
     """Check if the connectios have valids hubs and do not repeat connections"""
@@ -71,5 +73,3 @@ def struct_validator(tree: ParseTree):
 
     connections = list(tree.find_data("connections"))
     connections_validator(hubs, connections)
-
-    # Todo lo referente a metadatos

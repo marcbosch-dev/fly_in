@@ -24,7 +24,7 @@ GRAMMAR = r"""
     max_link_cap_meta: "max_link_capacity=" NUMBER
 
     NAME: /[A-Za-z0-9_]+/
-    NUMBER: /[0-9]+/
+    NUMBER: /[-+]?[0-9]+/
     COMMENT: /#[^\r\n]*/
 
     %ignore COMMENT
