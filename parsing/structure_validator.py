@@ -1,4 +1,47 @@
-from lark import ParseTree
+from lark import ParseTree, Tree, Token
+
+def hubs_validator(hubs: list[Tree[Token]]) -> None:
+    visited_hubs: set[str] = set()
+
+    for hub in hubs:
+        zone = str(hub.children[0])
+        if zone in visited_hubs:
+            raise ValueError(
+                f"Error: Zone <{zone}> already exist"
+            )
+        visited_hubs.add(zone)
+
+def connections_validator(hubs: list[Tree[Token]], connections: list[Tree[Token]]) -> None:
+    """Check if the connectios have valids hubs and do not repeat connections"""
+    names_hubs: set[str] = {str(hub.children[0]) for hub in hubs}
+    visited_connections: set[frozenset[str]] = set()
+
+    # Check if all the hubs names in connections are in names_hubs list or if it doesn't repeat itself
+    for conn in connections:
+        zone1 = str(conn.children[0])
+        zone2 = str(conn.children[1])
+        if not zone1 in names_hubs:
+            raise ValueError(
+                f"Error: Zone <{conn.children[0]}> doesn't exist"
+            )
+        if not zone2 in names_hubs:
+            raise ValueError(
+                f"Error: Zone <{conn.children[1]}> doesn't exist"
+            )
+        if zone1 == zone2:
+            raise ValueError(
+                f"Error: Zone <{zone1}> and zone <{zone2}> are the same zone. Can't connect"
+            )
+
+        connected_zones = frozenset((zone1, zone2))
+        if connected_zones in visited_connections:
+            r1, r2 = connected_zones
+            raise ValueError(
+                f"Error: {r1}-{r2} already exist"
+            )
+
+        visited_connections.add(connected_zones)
+    
 
 def struct_validator(tree: ParseTree):
     """Check if the parserTree are in the right structure"""
@@ -24,9 +67,9 @@ def struct_validator(tree: ParseTree):
     hubs = list(tree.find_data("hub"))
     hubs.extend(start_hubs)
     hubs.extend(end_hubs)
+    hubs_validator(hubs)
 
     connections = list(tree.find_data("connections"))
+    connections_validator(hubs, connections)
 
-    # Que el NAME de connection exista en alguno de hubs
-    # Que no se dupliquen connections o hubs o que sea en el mismo hub
     # Todo lo referente a metadatos
