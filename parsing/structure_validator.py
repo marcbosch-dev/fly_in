@@ -1,5 +1,6 @@
 from lark import ParseTree, Tree, Token
 
+
 def hubs_validator(hubs: list[Tree[Token]]) -> None:
     """Check if there is no repetead names in hubs and Metadata is correct"""
     visited_hubs: set[str] = set()
@@ -13,26 +14,29 @@ def hubs_validator(hubs: list[Tree[Token]]) -> None:
         visited_hubs.add(zone)
 
 
-def connections_validator(hubs: list[Tree[Token]], connections: list[Tree[Token]]) -> None:
-    """Check if the connectios have valids hubs and do not repeat connections"""
+def conn_validator(hubs: list[Tree[Token]], conns: list[Tree[Token]]) -> None:
+    """Check if the connectios have valids hubs
+    and do not repeat connections"""
     names_hubs: set[str] = {str(hub.children[0]) for hub in hubs}
     visited_connections: set[frozenset[str]] = set()
 
-    # Check if all the hubs names in connections are in names_hubs list or if it doesn't repeat itself
-    for conn in connections:
+    # Check if all the hubs names in connections are in names_hubs list
+    # or if it doesn't repeat itself
+    for conn in conns:
         zone1 = str(conn.children[0])
         zone2 = str(conn.children[1])
-        if not zone1 in names_hubs:
+        if zone1 not in names_hubs:
             raise ValueError(
                 f"Error: Zone <{conn.children[0]}> doesn't exist"
             )
-        if not zone2 in names_hubs:
+        if zone2 not in names_hubs:
             raise ValueError(
                 f"Error: Zone <{conn.children[1]}> doesn't exist"
             )
         if zone1 == zone2:
             raise ValueError(
-                f"Error: Zone <{zone1}> and zone <{zone2}> are the same zone. Can't connect"
+                f"Error: Zone <{zone1}> and zone <{zone2}> "
+                "are the same zone. Can't connect"
             )
 
         connected_zones = frozenset((zone1, zone2))
@@ -43,15 +47,19 @@ def connections_validator(hubs: list[Tree[Token]], connections: list[Tree[Token]
             )
 
         visited_connections.add(connected_zones)
-    
 
-def struct_validator(tree: ParseTree):
+
+def struct_validator(tree: ParseTree) -> None:
     """Check if the parserTree are in the right structure"""
 
-    drones = tree.children[0].children[0]
+    first_line = tree.children[0]
+    assert isinstance(first_line, Tree)
+    drones = first_line.children[0]
+    assert isinstance(drones, Tree)
     if drones.data != "drones":
         raise ValueError(
-            f"The first element must be the numbers of drones, you provided '{drones.data}'"
+            "The first element must be the numbers of drones, "
+            f"you provided '{drones.data}'"
         )
 
     start_hubs = list(tree.find_data("start_hub"))
@@ -72,4 +80,4 @@ def struct_validator(tree: ParseTree):
     hubs_validator(hubs)
 
     connections = list(tree.find_data("connections"))
-    connections_validator(hubs, connections)
+    conn_validator(hubs, connections)

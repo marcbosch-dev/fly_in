@@ -1,5 +1,6 @@
-from pydantic import BaseModel, Field # type: ignore
+from pydantic import BaseModel, Field
 from enum import Enum
+
 
 class zone_types(str, Enum):
     START_ZONE = "start_zone"
@@ -9,12 +10,13 @@ class zone_types(str, Enum):
     RESTRICTED = "restricted"
     PRIORITY = "priority"
 
+
 class Zone(BaseModel):
     name: str = Field(min_length=1)
     coord: tuple[int, int]
     color: str | None
     type: zone_types | None
-    max_capacity: int | None = Field(default=1,ge=1)
+    max_capacity: int | None = Field(default=1, ge=1)
 
-    def identify(self):
+    def identify(self) -> str:
         return f"hub: {self.name}"

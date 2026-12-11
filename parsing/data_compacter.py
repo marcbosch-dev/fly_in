@@ -1,6 +1,7 @@
 from lark import Token, Tree
 from models.zone import Zone
 
+
 def _extract_hub_meta(
     hub_node: Tree[Token],
     role_rule: str,

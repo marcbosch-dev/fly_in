@@ -32,9 +32,11 @@ GRAMMAR = r"""
     %ignore WS
 """
 
+
 def build_parser() -> Lark:
     """Create a parser of Lark to evaluate the text."""
     return Lark(GRAMMAR)
+
 
 if __name__ == "__main__":
     parser = Lark(GRAMMAR, parser="lalr")

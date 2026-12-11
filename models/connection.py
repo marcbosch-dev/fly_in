@@ -1,5 +1,6 @@
-from pydantic import BaseModel, Field # type: ignore
+from pydantic import BaseModel, Field
 from .zone import Zone
+
 
 class Connection(BaseModel):
     name: str = Field(min_length=1)
@@ -7,5 +8,5 @@ class Connection(BaseModel):
     zone_b: Zone
     max_link_capacity: int | None
 
-    def identify(self):
+    def identify(self) -> str:
         return f"connection: {self.zone_a.name}-{self.zone_b.name}"

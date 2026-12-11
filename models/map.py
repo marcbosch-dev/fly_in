@@ -1,7 +1,8 @@
-from pydantic import BaseModel, Field # type: ignore
+from pydantic import BaseModel
 from .zone import Zone
 from .drone import Drone
 from .connection import Connection
+
 
 class Map(BaseModel):
     drones: list[Drone]
@@ -10,7 +11,7 @@ class Map(BaseModel):
 
     def identify(self) -> None:
         print("== Map Items ==")
-        print("\nDrones ==")
+        print("Drones ==")
         for d in self.drones:
             print(f"{d} ", end="")
         print("\n\nZones ==")
