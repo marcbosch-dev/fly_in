@@ -9,7 +9,7 @@ if __name__ == "__main__":
         with open(f"{sys.argv[1]}", "r", encoding="utf-8") as archive:
             content = archive.read()
         map = ps.parse(content)
-        print("Map: ", map)
+        map.identify()
     except TypeError as ex:
         print(ex)
         sys.exit(1)

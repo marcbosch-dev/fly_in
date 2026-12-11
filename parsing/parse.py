@@ -14,8 +14,8 @@ class Parsing() :
             tree = parser.parse(text)
             struct_validator(tree)
             data = build_map_dict(tree)
-            print(data)
+            map = Map(**data)
         except Exception as ex:
             print(ex)
-        # print(tree.pretty())
+        return map
 

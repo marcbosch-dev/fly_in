@@ -16,7 +16,7 @@ GRAMMAR = r"""
     connections: "connection" ":" NAME "-" NAME conn_meta?
 
     hub_meta: "[" (zone_meta | color_meta | capacity_meta)+ "]"
-    conn_meta: "[" max_link_cap_meta+ "]"
+    conn_meta: "[" max_link_cap_meta "]"
 
     zone_meta: "zone=" NAME
     color_meta: "color=" NAME

@@ -11,8 +11,10 @@ class zone_types(str, Enum):
 
 class Zone(BaseModel):
     name: str = Field(min_length=1)
-    type_zone: zone_types | None
-    max_capacity: int = Field(ge=1)
+    coord: tuple[int, int]
+    color: str | None
+    type: zone_types | None
+    max_capacity: int | None = Field(default=1,ge=1)
 
     def identify(self):
         return f"hub: {self.name}"

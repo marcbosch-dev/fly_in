@@ -1,42 +1,88 @@
 from lark import Token, Tree
-from models import Zone
+from models.zone import Zone
 
+def _extract_hub_meta(
+    hub_node: Tree[Token],
+    role_rule: str,
+) -> tuple[str | None, str | None, int | None]:
+    default_type: str | None = None
+    if role_rule == "start_hub":
+        default_type = "start_zone"
+    elif role_rule == "end_hub":
+        default_type = "end_zone"
 
-def _extract_capacity(hub_node: Tree[Token]) -> int:
     meta_node: Tree[Token] | None = None
     for child in hub_node.children:
         if isinstance(child, Tree) and child.data == "hub_meta":
             meta_node = child
             break
 
+    color: str | None = None
+    zone_type: str | None = default_type
+    max_capacity: int | None = 1
+
     if meta_node is None:
-        return 1
+        return color, zone_type, max_capacity
 
     for item in meta_node.children:
-        if isinstance(item, Tree) and item.data == "capacity_meta":
-            for leaf in item.children:
-                if isinstance(leaf, Token):
-                    return int(str(leaf))
+        if not isinstance(item, Tree):
+            continue
+        token = next(
+            (c for c in item.children if isinstance(c, Token)), None
+        )
+        if token is None:
+            continue
 
-    return 1
+        if item.data == "color_meta":
+            color = str(token)
+        elif item.data == "zone_meta":
+            zone_type = str(token)
+        elif item.data == "capacity_meta":
+            max_capacity = int(str(token))
+
+    return color, zone_type, max_capacity
+
+
+def _extract_link_capacity(conn_node: Tree[Token]) -> int | None:
+    for child in conn_node.children:
+        if isinstance(child, Tree) and child.data == "conn_meta":
+            for item in child.children:
+                if (
+                    isinstance(item, Tree)
+                    and item.data == "max_link_cap_meta"
+                ):
+                    token = next(
+                        (c for c in item.children if isinstance(c, Token)),
+                        None,
+                    )
+                    if token is not None:
+                        return int(str(token))
+    return None
 
 
 def _collect_zones(
     tree: Tree[Token],
-    rule_name: str,
+    role_rule: str,
     zones_by_name: dict[str, Zone],
     zones_data: list[dict[str, object]],
 ) -> None:
-    for hub_node in tree.find_data(rule_name):
+    for hub_node in tree.find_data(role_rule):
         tokens = [c for c in hub_node.children if isinstance(c, Token)]
         zone_name = str(tokens[0])
+        coord = (int(str(tokens[1])), int(str(tokens[2])))
+        color, zone_type, max_capacity = _extract_hub_meta(
+            hub_node, role_rule
+        )
+
         zone_dict: dict[str, object] = {
             "name": zone_name,
-            "type_zone": str(hub_node.data),
-            "max_capacity": _extract_capacity(hub_node),
+            "coord": coord,
+            "color": color,
+            "type": zone_type,
+            "max_capacity": max_capacity,
         }
         zones_data.append(zone_dict)
-        zones_by_name[zone_name] = Zone(**zone_dict)
+        zones_by_name[zone_name] = Zone.model_validate(zone_dict)
 
 
 def build_map_dict(tree: Tree[Token]) -> dict[str, object]:
@@ -68,6 +114,7 @@ def build_map_dict(tree: Tree[Token]) -> dict[str, object]:
                 "name": f"{src_name}-{dst_name}",
                 "zone_a": zones_by_name[src_name],
                 "zone_b": zones_by_name[dst_name],
+                "max_link_capacity": _extract_link_capacity(conn_node),
             }
         )
 
