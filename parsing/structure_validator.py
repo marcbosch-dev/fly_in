@@ -2,7 +2,7 @@ from lark import ParseTree, Tree, Token
 
 
 def hubs_validator(hubs: list[Tree[Token]]) -> None:
-    """Check no repeated values in hubs"""
+    """Check no repeated or invalid values in hubs"""
     visited_hubs: set[str] = set()
     visited_coor: list[tuple[int, int]] = []
 
@@ -14,13 +14,32 @@ def hubs_validator(hubs: list[Tree[Token]]) -> None:
                 f"Error: Zone <{zone}> already exist"
             )
         visited_hubs.add(zone)
-        # Checking reapitd coordinates
+        # Checking repeated coordinates
         coor: tuple[int, int] = (str(hub.children[1]), str(hub.children[2]))
         if coor in visited_coor:
             raise ValueError(
                 f"Error: coordinates {coor} repeated at Zone '{zone}'"
             )
         visited_coor.append(coor)
+        # Cheking invalid type zones
+        zone_meta = next(hub.find_data("zone_meta"), None)
+        if zone_meta is not None:
+            type_z = str(zone_meta.children[0])
+            if ((type_z == "end_zone" or type_z == "start_zone")
+                    and hub.data != "start_hub" and hub.data != "end_hub"):
+                raise ValueError(
+                    f"Error: {zone} is a hub, can't be 'end' or 'star' hub"
+                )
+            elif ((type_z == "end_zone" and hub.data != "end_hub")
+                    or (type_z != "end_zone" and hub.data == "end_hub")):
+                raise ValueError(
+                    f"Error: {zone} is '{hub.data}', can't be '{type_z}'"
+                )
+            elif ((type_z == "start_zone" and hub.data != "start_hub")
+                    or (type_z != "start_zone" and hub.data == "start_hub")):
+                raise ValueError(
+                    f"Error: {zone} is '{hub.data}', can't be '{type_z}'"
+                )
 
 
 def conn_validator(hubs: list[Tree[Token]], conns: list[Tree[Token]]) -> None:

@@ -14,9 +14,3 @@ if __name__ == "__main__":
         sys.exit(1)
 
     print("he llegado")
-# Errores de Parseo:
-# metadatos no manejados
-## type admite cualquier tipo del enum, incluso repetidos como start o end
-# no tiene default=normal en caso de no indicar
-# color admite cualquier texto, solo debe aceptar los colores validos e indicarlo
-# revisar max_drones en zone por si hay que controlar algo

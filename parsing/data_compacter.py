@@ -6,7 +6,7 @@ def _extract_hub_meta(
     hub_node: Tree[Token],
     role_rule: str,
 ) -> tuple[str | None, str | None, int | None]:
-    default_type: str | None = None
+    default_type: str = "normal"
     if role_rule == "start_hub":
         default_type = "start_zone"
     elif role_rule == "end_hub":
@@ -19,7 +19,7 @@ def _extract_hub_meta(
             break
 
     color: str | None = None
-    zone_type: str | None = default_type
+    zone_type: str = default_type
     max_capacity: int | None = 1
 
     if meta_node is None:
