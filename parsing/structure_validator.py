@@ -4,7 +4,7 @@ from lark import ParseTree, Tree, Token
 def hubs_validator(hubs: list[Tree[Token]]) -> None:
     """Check no repeated or invalid values in hubs"""
     visited_hubs: set[str] = set()
-    visited_coor: list[tuple[int, int]] = []
+    visited_coor: list[tuple[str, str]] = []
 
     for hub in hubs:
         # Checking reapited names
@@ -14,13 +14,15 @@ def hubs_validator(hubs: list[Tree[Token]]) -> None:
                 f"Error: Zone <{zone}> already exist"
             )
         visited_hubs.add(zone)
+
         # Checking repeated coordinates
-        coor: tuple[int, int] = (str(hub.children[1]), str(hub.children[2]))
+        coor = (str(hub.children[1]), str(hub.children[2]))
         if coor in visited_coor:
             raise ValueError(
                 f"Error: coordinates {coor} repeated at Zone '{zone}'"
             )
         visited_coor.append(coor)
+
         # Cheking invalid type zones
         zone_meta = next(hub.find_data("zone_meta"), None)
         if zone_meta is not None:
