@@ -2,22 +2,32 @@ from lark import ParseTree, Tree, Token
 
 
 def hubs_validator(hubs: list[Tree[Token]]) -> None:
-    """Check if there is no repetead names in hubs and Metadata is correct"""
+    """Check no repeated values in hubs"""
     visited_hubs: set[str] = set()
+    visited_coor: list[tuple[int, int]] = []
 
     for hub in hubs:
+        # Checking reapited names
         zone = str(hub.children[0])
         if zone in visited_hubs:
             raise ValueError(
                 f"Error: Zone <{zone}> already exist"
             )
         visited_hubs.add(zone)
+        # Checking reapitd coordinates
+        coor: tuple[int, int] = (str(hub.children[1]), str(hub.children[2]))
+        if coor in visited_coor:
+            raise ValueError(
+                f"Error: coordinates {coor} repeated at Zone '{zone}'"
+            )
+        visited_coor.append(coor)
 
 
 def conn_validator(hubs: list[Tree[Token]], conns: list[Tree[Token]]) -> None:
     """Check if the connectios have valids hubs
     and do not repeat connections"""
     names_hubs: set[str] = {str(hub.children[0]) for hub in hubs}
+    hubs_connected: set[str] = set()
     visited_connections: set[frozenset[str]] = set()
 
     # Check if all the hubs names in connections are in names_hubs list
@@ -29,15 +39,18 @@ def conn_validator(hubs: list[Tree[Token]], conns: list[Tree[Token]]) -> None:
             raise ValueError(
                 f"Error: Zone <{conn.children[0]}> doesn't exist"
             )
-        if zone2 not in names_hubs:
+        elif zone2 not in names_hubs:
             raise ValueError(
                 f"Error: Zone <{conn.children[1]}> doesn't exist"
             )
-        if zone1 == zone2:
+        elif zone1 == zone2:
             raise ValueError(
                 f"Error: Zone <{zone1}> and zone <{zone2}> "
                 "are the same zone. Can't connect"
             )
+        else:
+            hubs_connected.add(zone1)
+            hubs_connected.add(zone2)
 
         connected_zones = frozenset((zone1, zone2))
         if connected_zones in visited_connections:
@@ -47,6 +60,13 @@ def conn_validator(hubs: list[Tree[Token]], conns: list[Tree[Token]]) -> None:
             )
 
         visited_connections.add(connected_zones)
+
+    # Search for isolated hubs
+    if hubs_connected != names_hubs:
+        isolated_hubs = hubs_connected ^ names_hubs
+        raise ValueError(
+            f"Error: {isolated_hubs} is not connectect to any connection"
+        )
 
 
 def struct_validator(tree: ParseTree) -> None:
