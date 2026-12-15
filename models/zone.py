@@ -1,5 +1,6 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PrivateAttr, model_validator, ValidationInfo
 from enum import Enum
+from typing import Self
 
 
 class zone_types(str, Enum):
@@ -26,6 +27,25 @@ class Zone(BaseModel):
     color: color_type | None
     type: zone_types
     max_capacity: int | None = Field(default=1, ge=1)
+    _turn_movement_cost: int = PrivateAttr(default= 1)
 
     def identify(self) -> str:
         return f"hub: {self.name}"
+
+    @model_validator(mode="after")
+    def movement_cost_definer(self) -> Self:
+        if self.type in (zone_types.RESTRICTED):
+            self._turn_movement_cost = 2
+        return self
+    def max_capacity_definer(self, info: ValidationInfo) -> Self:
+        if self.type in (zone_types.START_ZONE, zone_types.END_ZONE):
+            if info.context is not None:
+                self.max_capacity = info.context.get("nb_drones")
+        return self
+
+    @property
+    def get_turn_movement_cost(self) -> int:
+        return self._turn_movement_cost
+    
+
+

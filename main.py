@@ -15,10 +15,11 @@ def main() -> None:
     finally:
         print("Lo importante es tener salud")
     print("he llegado")
-
+    print(map.zones[0].max_capacity)
 if __name__ == "__main__":
     main()
 # Pasos siguientes:
 ## cambiar el tipo compuesto para almacenar las zonas, debe ser un diccionario o algo parecido para que se pueda 'consultar a los vecinos' (debatiendolo con la IA)
 ## Revision de los datos ya por Pydantic, revisar que todos los datos sean validos con Field o model_validator
-## 
+## Hacer el README.md
+## Investigar sobre unit test

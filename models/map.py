@@ -8,6 +8,7 @@ class Map(BaseModel):
     drones: list[Drone]
     zones: list[Zone]
     connections: list[Connection]
+    
 
     def identify(self) -> None:
         print("== Map Items ==")
