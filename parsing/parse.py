@@ -12,8 +12,7 @@ class Parsing():
         tree = parser.parse(text)
         struct_validator(tree)
         data = build_map_dict(tree)
-        map = Map.model_validate(
-            data, 
-            context={"nb_drones": data["zones_data"]}
-        )
+        drones_raw = data["drones"]
+        nb_drones = len(drones_raw) if isinstance(drones_raw, list) else 0
+        map = Map.model_validate(data, context={"nb_drones": nb_drones})
         return map

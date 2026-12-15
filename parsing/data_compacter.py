@@ -66,6 +66,7 @@ def _collect_zones(
     role_rule: str,
     zones_by_name: dict[str, Zone],
     zones_data: list[dict[str, object]],
+    nb_drones: int,
 ) -> None:
     for hub_node in tree.find_data(role_rule):
         tokens = [c for c in hub_node.children if isinstance(c, Token)]
@@ -83,7 +84,9 @@ def _collect_zones(
             "max_capacity": max_capacity,
         }
         zones_data.append(zone_dict)
-        zones_by_name[zone_name] = Zone.model_validate(zone_dict)
+        zones_by_name[zone_name] = Zone.model_validate(
+            zone_dict, context={"nb_drones": nb_drones}
+        )
 
 
 def build_map_dict(tree: Tree[Token]) -> dict[str, object]:
@@ -101,7 +104,7 @@ def build_map_dict(tree: Tree[Token]) -> dict[str, object]:
     zones_data: list[dict[str, object]] = []
 
     for role_rule in ("start_hub", "hub", "end_hub"):
-        _collect_zones(tree, role_rule, zones_by_name, zones_data)
+        _collect_zones(tree, role_rule, zones_by_name, zones_data, nb_drones)
 
     connections_data: list[dict[str, object]] = []
     for conn_node in tree.find_data("connections"):

@@ -34,9 +34,11 @@ class Zone(BaseModel):
 
     @model_validator(mode="after")
     def movement_cost_definer(self) -> Self:
-        if self.type in (zone_types.RESTRICTED):
+        if self.type == zone_types.RESTRICTED:
             self._turn_movement_cost = 2
         return self
+
+    @model_validator(mode="after")
     def max_capacity_definer(self, info: ValidationInfo) -> Self:
         if self.type in (zone_types.START_ZONE, zone_types.END_ZONE):
             if info.context is not None:

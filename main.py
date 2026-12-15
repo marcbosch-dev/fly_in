@@ -15,7 +15,8 @@ def main() -> None:
     finally:
         print("Lo importante es tener salud")
     print("he llegado")
-    print(map.zones[0].max_capacity)
+
+
 if __name__ == "__main__":
     main()
 # Pasos siguientes:
