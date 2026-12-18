@@ -1,4 +1,5 @@
 from parsing import Parsing as ps
+import pathfinding as pf
 import sys
 
 def main() -> None:
@@ -8,12 +9,13 @@ def main() -> None:
         with open(f"{sys.argv[1]}", "r", encoding="utf-8") as archive:
             content = archive.read()
         map = ps.parse(content)
-        map.identify()
     except Exception as ex:
         print(ex)
         sys.exit(1)
     finally:
         print("Lo importante es tener salud")
+
+    pf.graph_builder(map)
     print("he llegado")
 
 
