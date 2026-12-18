@@ -1,15 +1,14 @@
 from pydantic import BaseModel, Field
 from .zone import Zone
 from .drone import Drone
-from .connection import Connection
+from .connection import Connection as conn
 
 
 class Map(BaseModel):
     drones: list[Drone]
     zones: list[Zone]
-    connections: list[Connection]
-    neighbors: dict[str, list[tuple[Zone, Connection]]] | None = Field(default={})
-    
+    connections: list[conn]
+    neighbors: dict[str, list[tuple[Zone, conn]]] | None = Field(default={})
 
     def identify(self) -> None:
         print("== Map Items ==")

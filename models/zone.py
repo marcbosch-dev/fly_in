@@ -1,4 +1,5 @@
-from pydantic import BaseModel, Field, PrivateAttr, model_validator, ValidationInfo
+from pydantic import BaseModel, Field, PrivateAttr, model_validator
+from pydantic import ValidationInfo
 from enum import Enum
 from typing import Self
 
@@ -27,7 +28,7 @@ class Zone(BaseModel):
     color: color_type | None
     type: zone_types
     max_capacity: int | None = Field(default=1, ge=1)
-    _turn_movement_cost: int = PrivateAttr(default= 1)
+    _turn_movement_cost: int = PrivateAttr(default=1)
 
     def identify(self) -> str:
         return f"hub: {self.name}"
@@ -48,6 +49,3 @@ class Zone(BaseModel):
     @property
     def get_turn_movement_cost(self) -> int:
         return self._turn_movement_cost
-    
-
-

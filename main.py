@@ -2,6 +2,7 @@ from parsing import Parsing as ps
 import pathfinding as pf
 import sys
 
+
 def main() -> None:
     try:
         if (len(sys.argv) != 2):
