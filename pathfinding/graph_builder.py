@@ -1,7 +1,7 @@
 import models as m
 
 
-def conect_neighbors(map: m.Map) -> dict[str, list[tuple[m.Zone, m.conn]]]:
+def graph_builder(map: m.Map) -> dict[str, list[tuple[m.Zone, m.conn]]]:
     """Make a dict with all the neighbors for each Zone"""
     neighbors: dict[str, list[tuple[m.Zone, m.conn]]] = {}
     start_end_names: list[str] = []
@@ -39,7 +39,4 @@ def conect_neighbors(map: m.Map) -> dict[str, list[tuple[m.Zone, m.conn]]]:
     return neighbors
 
 
-def graph_builder(map: m.Map) -> None:
-    map.neighbors = conect_neighbors(map)
 
-    map.identify()

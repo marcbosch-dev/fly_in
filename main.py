@@ -16,7 +16,8 @@ def main() -> None:
     finally:
         print("Lo importante es tener salud")
 
-    pf.graph_builder(map)
+    map.neighbors = pf.graph_builder(map)
+    map.identify()
     print("he llegado")
 
 
