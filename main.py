@@ -18,14 +18,9 @@ def main() -> None:
 
     map.neighbors = pf.graph_builder(map)
     map.identify()
-    pf.calc_dist_to_goal(map)
+    print(pf.calc_dist_to_goal(map))
     print("he llegado")
 
 
 if __name__ == "__main__":
     main()
-# Pasos siguientes:
-## cambiar el tipo compuesto para almacenar las zonas, debe ser un diccionario o algo parecido para que se pueda 'consultar a los vecinos' (debatiendolo con la IA)
-## Revision de los datos ya por Pydantic, revisar que todos los datos sean validos con Field o model_validator
-## Hacer el README.md
-## Investigar sobre unit test

@@ -37,6 +37,3 @@ def graph_builder(map: m.Map) -> dict[str, list[tuple[m.Zone, m.conn]]]:
                 break
 
     return neighbors
-
-
-
