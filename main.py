@@ -18,6 +18,7 @@ def main() -> None:
 
     map.neighbors = pf.graph_builder(map)
     map.identify()
+    pf.calc_dist_to_goal(map)
     print("he llegado")
 
 
