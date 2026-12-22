@@ -1,4 +1,4 @@
-import models as m
+# import models as m
 
 
 def space_time_a(
@@ -7,3 +7,4 @@ def space_time_a(
     conn_reservation: dict[tuple[tuple[str, str], int], int],
 ) -> list[tuple[str, int]]:
     """Apply space-time A* algorithm to decide best path for a drone."""
+    pass

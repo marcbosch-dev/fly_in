@@ -16,9 +16,9 @@ def main() -> None:
     finally:
         print("Lo importante es tener salud")
 
-    map.neighbors = pf.graph_builder(map)
     map.identify()
-    print(pf.calc_dist_to_goal(map))
+    distance = pf.Distance_map(map)
+    print(distance.dist_to_end)
     print("he llegado")
 
 
