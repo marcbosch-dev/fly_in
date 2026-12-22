@@ -1,4 +1,4 @@
-from parsing import Parsing as ps
+from parsing import MapParser
 import pathfinding as pf
 import sys
 
@@ -9,7 +9,7 @@ def main() -> None:
             raise TypeError("Need 1 argument, got 0")
         with open(f"{sys.argv[1]}", "r", encoding="utf-8") as archive:
             content = archive.read()
-        map = ps.parse(content)
+        map = MapParser().parse(content)
     except Exception as ex:
         print(ex)
         sys.exit(1)

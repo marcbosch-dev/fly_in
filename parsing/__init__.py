@@ -1,3 +1,3 @@
-from .parse import Parsing
+from .parse import MapParser
 
-__all__ = ["Parsing"]
+__all__ = ["MapParser"]
