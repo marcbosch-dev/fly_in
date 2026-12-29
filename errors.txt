@@ -1,0 +1,28 @@
+Errores encontrados
+
+
+3. Falta el unit test
+
+4. Falta la parte grafica (prohibido librerias graficas externas)
+
+5. las connections no comprueban si se conectan a una zona adyacente en base a las cordeandas de la zona, 
+la zona mas alejada de la izquierda puede conectarse con la de mas a la derecha si quiere
+
+
+PARSING ERRORS
+
+1. Parsing errors deben mostrarse en un error clar indicando la linea y la causa
+
+6. El numero de drones no maneja que sean 0 o menos
+
+7. si no se establece el max_link_capacity en coonections no lo tiene en cuenta ni lo establece por defecto en 1 
+(pasan a la vez los drones que les de la gana)
+7.1 a su vez no tiene en cuenta que los valores no pueden ser 0 o negativo, se queda en bucle infinito de ser asi ya que los drones nunca cruzan
+
+8. Los max_drones de start y end se pueden sobreescribir en el '*.txt' provocando bucle infinito. 
+no debe ser un error, debe sobreescribirse internamente para que su max_drones sea el nb_drones, lo pone en el subject 
+("If such metadata is present on those two zones, it is ignored and is not a validation error." PAGINA 14)
+
+ALGORITH ERRORS
+
+2. mapas insolucionables deben reportar un mensaje claro. (esto no es parte del parsing)

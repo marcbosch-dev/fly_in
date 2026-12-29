@@ -34,15 +34,16 @@ class PathPlanner:
             if zone.type == m.z_types.END_ZONE
         )
 
-        # (f, g, zone_name, turn)
-        heap: list[tuple[int, int, str, int]] = [
-            (self.dist_to_goal[start_name], 0, start_name, 0)
+        # (f, priority_penalty, g, zone_name, turn)
+        # priority_penalty: 0 if PRIORITY zone, 1 otherwise
+        heap: list[tuple[int, int, int, str, int]] = [
+            (self.dist_to_goal[start_name], 1, 0, start_name, 0)
         ]
         visited: set[tuple[str, int]] = set()
         came_from: dict[tuple[str, int], tuple[str, int]] = {}
 
         while heap:
-            _, _, current_zone, current_turn = heapq.heappop(heap)
+            _, _, _, current_zone, current_turn = heapq.heappop(heap)
             state = (current_zone, current_turn)
 
             # 1. ¿Llegamos a la meta? Reconstruimos, reservamos y devolvemos
@@ -67,8 +68,18 @@ class PathPlanner:
                 if wait_state not in came_from:
                     came_from[wait_state] = state
                     wait_f = wait_turn + self.dist_to_goal[current_zone]
+                    wait_priority = (
+                        0 if current_zone_obj.type == m.z_types.PRIORITY else 1
+                    )
                     heapq.heappush(
-                        heap, (wait_f, wait_turn, current_zone, wait_turn)
+                        heap,
+                        (
+                            wait_f,
+                            wait_priority,
+                            wait_turn,
+                            current_zone,
+                            wait_turn,
+                        ),
                     )
 
             # 4. Opción B: Moverse a cada vecino
@@ -97,8 +108,18 @@ class PathPlanner:
                 if next_state not in came_from:
                     came_from[next_state] = state
                     next_f = next_turn + self.dist_to_goal[neighbor_name]
+                    next_priority = (
+                        0 if neighbor_zone.type == m.z_types.PRIORITY else 1
+                    )
                     heapq.heappush(
-                        heap, (next_f, next_turn, neighbor_name, next_turn)
+                        heap,
+                        (
+                            next_f,
+                            next_priority,
+                            next_turn,
+                            neighbor_name,
+                            next_turn,
+                        ),
                     )
 
         raise RuntimeError("No valid path found for drone")
