@@ -20,6 +20,15 @@ class color_type(str, Enum):
     GREEN = "green"
     RED = "red"
     ORANGE = "orange"
+    PURPLE = "purple"
+    BLACK = "black"
+    BROWN = "brown"
+    MAROON = "maroon"
+    GOLD = "gold"
+    DARKRED = "darkred"
+    VIOLET = "violet"
+    CRIMSON = "crimson"
+    RAINBOW = "rainbow"
 
 
 class Zone(BaseModel):

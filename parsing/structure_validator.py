@@ -62,7 +62,7 @@ class StructureValidator:
                     and hub.data not in ("start_hub", "end_hub")
                 ):
                     raise ValueError(
-                        f"Error: {zone} is a hub, can't be 'end' or 'start' hub"
+                        f"Error: {zone} is a hub, can't be 'end'/'start' hub"
                     )
                 if (
                     (type_z == "end_zone" and hub.data != "end_hub")

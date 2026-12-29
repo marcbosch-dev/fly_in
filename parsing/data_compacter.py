@@ -6,7 +6,7 @@ class MapDictBuilder:
     """Converts a validated Lark parse tree into a dict for Pydantic Map."""
 
     def build(self, tree: Tree[Token]) -> dict[str, object]:
-        """Build the complete dictionary with drones, zones, and connections."""
+        """Build the complete dictionary with drones, zones and connections."""
         drones_node: Tree[Token] = next(tree.find_data("drones"))
         nb_token: Token = next(
             c for c in drones_node.children if isinstance(c, Token)

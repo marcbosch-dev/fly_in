@@ -27,9 +27,9 @@ def main() -> None:
         routes[drone.id] = pathPlaner.find_drone_path()
 
     print("Rutas generadas")
-    for drone, route in routes.items():
-        print(drone, route)
-    
+    for id, route in routes.items():
+        print(id, route)
+
     print("he llegado al final del main")
 
 
