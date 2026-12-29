@@ -93,9 +93,15 @@ class StructureValidator:
             zone1 = str(conn.children[0])
             zone2 = str(conn.children[1])
             if zone1 not in names_hubs:
-                raise ValueError(f"Error: Zone <{zone1}> doesn't exist")
+                raise ValueError(
+                    f"Error Connection {zone1}-{zone2}: "
+                    f"Zone <{zone1}> doesn't exist"
+                )
             if zone2 not in names_hubs:
-                raise ValueError(f"Error: Zone <{zone2}> doesn't exist")
+                raise ValueError(
+                    f"Error Connection {zone1}-{zone2}: "
+                    f"Zone <{zone2}> doesn't exist"
+                )
             if zone1 == zone2:
                 raise ValueError(
                     f"Error: Zone <{zone1}> and zone <{zone2}> "
