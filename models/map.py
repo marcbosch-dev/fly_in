@@ -6,7 +6,7 @@ from typing import Self
 
 
 class Map(BaseModel):
-    drones: list[Drone]
+    drones: list[Drone] = Field(min_length=1)
     zones: list[Zone]
     connections: list[Connection]
     neighbors: dict[str, list[tuple[Zone, Connection]]] = Field(default={})

@@ -35,7 +35,7 @@ class MapParser:
             for e in err.errors():
                 loc = e["loc"]
                 section = str(loc[0]) if loc else ""
-                lines = builder.line_map.get(section)
+                lines = self._builder.line_map.get(section)
 
                 # Si es lista (zones/connections), saca la línea por índice; si es int (drones), úsalo directo
                 if isinstance(lines, list) and len(loc) >= 2:

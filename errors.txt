@@ -11,8 +11,6 @@ la zona mas alejada de la izquierda puede conectarse con la de mas a la derecha 
 
 PARSING ERRORS
 
-1. Parsing errors deben mostrarse en un error clar indicando la linea y la causa
-
 6. El numero de drones no maneja que sean 0 o menos
 
 7. si no se establece el max_link_capacity en coonections no lo tiene en cuenta ni lo establece por defecto en 1 
