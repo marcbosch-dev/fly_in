@@ -38,7 +38,7 @@ class MapGrammar:
     """
 
     def __init__(self) -> None:
-        self._parser: Lark = Lark(self.GRAMMAR)
+        self._parser: Lark = Lark(self.GRAMMAR, propagate_positions=True)
 
     def parse(self, text: str) -> Tree[Any]:
         """Parse raw map text and return the Lark syntax tree."""

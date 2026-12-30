@@ -12,19 +12,25 @@ class StructureValidator:
         assert isinstance(drones, Tree)
         if drones.data != "drones":
             raise ValueError(
+                f"Error line {drones.meta.line}\n"
                 "The first element must be the numbers of drones, "
                 f"you provided '{drones.data}'"
             )
 
         start_hubs = list(tree.find_data("start_hub"))
         if len(start_hubs) != 1:
+            error_lines: list[int] = [l.meta.line for l in start_hubs]
+
             raise ValueError(
+                f"Error in lines {error_lines}\n"
                 f"start_hub must be only 1, you provided {len(start_hubs)}"
             )
 
         end_hubs = list(tree.find_data("end_hub"))
         if len(end_hubs) != 1:
+            error_lines: list[int] = [l.meta.line for l in end_hubs]
             raise ValueError(
+                f"Error in lines {error_lines}\n"
                 f"end_hub must be only 1, you provided {len(end_hubs)}"
             )
 
@@ -44,12 +50,21 @@ class StructureValidator:
         for hub in hubs:
             zone = str(hub.children[0])
             if zone in visited_hubs:
-                raise ValueError(f"Error: Zone <{zone}> already exist")
+                raise ValueError(
+                    f"Error in line {hub.meta.line}\n"
+                    f"Error: Zone <{zone}> already exist"
+                )
             visited_hubs.add(zone)
 
             coor = (str(hub.children[1]), str(hub.children[2]))
             if coor in visited_coor:
+                error_lines: list[int] = [
+                    hub.meta.line
+                    for hub in hubs
+                    if hub.children[1] == coor[0] and hub.children[2] == coor[1] 
+                ]
                 raise ValueError(
+                    f"Error in lines {error_lines}\n"
                     f"Error: coordinates {coor} repeated at Zone '{zone}'"
                 )
             visited_coor.add(coor)
@@ -62,6 +77,7 @@ class StructureValidator:
                     and hub.data not in ("start_hub", "end_hub")
                 ):
                     raise ValueError(
+                        f"Error in line {hub.meta.line}\n"
                         f"Error: {zone} is a hub, can't be 'end'/'start' hub"
                     )
                 if (
@@ -69,6 +85,7 @@ class StructureValidator:
                     or (type_z != "end_zone" and hub.data == "end_hub")
                 ):
                     raise ValueError(
+                        f"Error in line {hub.meta.line}\n"
                         f"Error: {zone} is '{hub.data}', can't be '{type_z}'"
                     )
                 if (
@@ -76,6 +93,7 @@ class StructureValidator:
                     or (type_z != "start_zone" and hub.data == "start_hub")
                 ):
                     raise ValueError(
+                        f"Error in line {hub.meta.line}\n"
                         f"Error: {zone} is '{hub.data}', can't be '{type_z}'"
                     )
 
@@ -85,25 +103,32 @@ class StructureValidator:
         conns: list[Tree[Token]],
     ) -> None:
         """Check if connections have valid hubs and do not repeat."""
-        names_hubs: set[str] = {str(hub.children[0]) for hub in hubs}
+        names_hubs: dict[str, int] = {
+            str(hub.children[0]): hub.meta.line for hub in hubs
+        }
         hubs_connected: set[str] = set()
-        visited_connections: set[frozenset[str]] = set()
+        visited_connections: dict[frozenset[str], int] = {}
 
         for conn in conns:
             zone1 = str(conn.children[0])
             zone2 = str(conn.children[1])
+            line = conn.meta.line
+
             if zone1 not in names_hubs:
                 raise ValueError(
+                    f"Error in line {line}\n"
                     f"Error Connection {zone1}-{zone2}: "
                     f"Zone <{zone1}> doesn't exist"
                 )
             if zone2 not in names_hubs:
                 raise ValueError(
+                    f"Error in line {line}\n"
                     f"Error Connection {zone1}-{zone2}: "
                     f"Zone <{zone2}> doesn't exist"
                 )
             if zone1 == zone2:
                 raise ValueError(
+                    f"Error in line {line}\n"
                     f"Error: Zone <{zone1}> and zone <{zone2}> "
                     "are the same zone. Can't connect"
                 )
@@ -113,12 +138,18 @@ class StructureValidator:
 
             connected_zones = frozenset((zone1, zone2))
             if connected_zones in visited_connections:
-                r1, r2 = connected_zones
-                raise ValueError(f"Error: {r1}-{r2} already exist")
-            visited_connections.add(connected_zones)
+                first_line = visited_connections[connected_zones]
+                raise ValueError(
+                    f"Error in lines [{first_line}, {line}]\n"
+                    f"Error: {zone1}-{zone2} already exists"
+                )
+            visited_connections[connected_zones] = line
 
-        if hubs_connected != names_hubs:
-            isolated_hubs = hubs_connected ^ names_hubs
+        if hubs_connected != names_hubs.keys():
+            isolated = {
+                hub: names_hubs[hub]
+                for hub in names_hubs.keys() - hubs_connected
+            }
             raise ValueError(
-                f"Error: {isolated_hubs} is not connected to any connection"
+                f"Error: isolated hubs (zone: line) -> {isolated}"
             )
